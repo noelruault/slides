@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Caching without regrets</title>
+    <link rel="stylesheet" href="../../vendor/reveal.js/dist/reset.css">
+    <link rel="stylesheet" href="../../vendor/reveal.js/dist/reveal.css">
+    <link rel="stylesheet" href="../../engine/deck.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="../../engine/theme.js"></script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+
+        <!-- Layout: title -->
+        <section class="title">
+          <p class="eyebrow">Technical talk</p>
+          <h1>Caching without regrets</h1>
+          <p class="lead">A read-through cache in front of a slow catalogue service.</p>
+          <p class="byline"><strong>Your Name</strong><span>Platform guild</span><span>12 March 2026</span></p>
+          <aside class="notes">Introduce yourself in one sentence. Say what the audience will be able to do after the talk.</aside>
+        </section>
+
+        <!-- Layout: statement -->
+        <section class="statement">
+          <p class="eyebrow">The idea</p>
+          <h2>Every cache is a bet that <em>yesterday's answer</em> is still good enough.</h2>
+          <aside class="notes">One claim per statement slide. Pause after reading it.</aside>
+        </section>
+
+        <!-- Layout: numbers -->
+        <section>
+          <p class="eyebrow">The problem</p>
+          <h2>The catalogue is slow, and we ask it the same thing all day</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="value">1.8 s</span>
+              <span class="label">p99 response time</span>
+              <span class="note">Target is 400 ms</span>
+            </div>
+            <div class="stat">
+              <span class="value">92%</span>
+              <span class="label">of reads repeat within a minute</span>
+              <span class="note">Same key, same answer</span>
+            </div>
+            <div class="stat">
+              <span class="value">3×</span>
+              <span class="label">retries on a timeout</span>
+              <span class="note">Each one makes it worse</span>
+            </div>
+          </div>
+          <aside class="notes">Three numbers at most. Say where each one comes from.</aside>
+        </section>
+
+        <!-- Layout: section -->
+        <section class="section">
+          <p class="eyebrow">Part 1</p>
+          <h2>The design</h2>
+          <p class="lead">Read through, expire by time, never serve an error from the cache.</p>
+          <aside class="notes">A section slide resets attention. Name the part and move on.</aside>
+        </section>
+
+        <!-- Layout: diagram -->
+        <section>
+          <p class="eyebrow">Request path</p>
+          <h2>A miss pays once, every later read is free</h2>
+          <pre class="mermaid" aria-label="Flow: the client calls the API, the API asks the cache; on a hit it returns the value, on a miss it asks the catalogue, stores the answer and returns it.">
+flowchart LR
+  client(["Client"]) --> api["API"]
+  api --> cache{"In cache?"}
+  cache -->|"hit"| reply(["Reply"])
+  cache -->|"miss"| catalogue[("Catalogue")]
+  catalogue --> store["Store for 60 s"]
+  store --> reply
+          </pre>
+          <p class="small muted">The graph is text in the slide: edit the lines inside <code>pre.mermaid</code> and reload.</p>
+          <aside class="notes">Walk the hit path first, then the miss path.</aside>
+        </section>
+
+        <!-- Layout: code -->
+        <section>
+          <p class="eyebrow">Implementation</p>
+          <h2>Eleven lines, one decision</h2>
+          <pre><code class="language-typescript">
+type Entry&lt;T&gt; = { value: T; expiresAt: number };
+
+async function readThrough&lt;T&gt;(key: string, load: () =&gt; Promise&lt;T&gt;): Promise&lt;T&gt; {
+  const cached = entries.get(key) as Entry&lt;T&gt; | undefined;
+  if (cached &amp;&amp; cached.expiresAt &gt; Date.now()) return cached.value;
+
+  // A failed load throws before anything is stored, so errors are never cached.
+  const value = await load();
+  entries.set(key, { value, expiresAt: Date.now() + 60_000 });
+  return value;
+}
+          </code></pre>
+          <aside class="notes">Point at the comment: the decision is what you refuse to cache.</aside>
+        </section>
+
+        <!-- Layout: two columns, before and after -->
+        <section>
+          <p class="eyebrow">Result</p>
+          <h2>Before and after one week in production</h2>
+          <div class="columns">
+            <div class="card">
+              <span class="tag bad">Before</span>
+              <h3>Every read hits the catalogue</h3>
+              <ul>
+                <li>p99 of 1.8 s</li>
+                <li>41 timeouts an hour at peak</li>
+                <li>One slow query stalls every caller</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="tag good">After</span>
+              <h3>Nine reads in ten stay local</h3>
+              <ul>
+                <li>p99 of 310 ms</li>
+                <li>2 timeouts an hour at peak</li>
+                <li>Data is at most 60 s old</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">Same three rows on both sides, so the eye can compare line by line.</aside>
+        </section>
+
+        <!-- Layout: image -->
+        <section>
+          <p class="eyebrow">Measurement</p>
+          <h2>The tail moved, the median barely did</h2>
+          <figure>
+            <img src="assets/latency-chart.svg" alt="Line chart of p99 latency over fourteen days: about 1.8 seconds for the first seven days, dropping to about 0.3 seconds after the cache is enabled on day eight.">
+            <figcaption>p99 latency per day, cache enabled on day 8. Sample data.</figcaption>
+          </figure>
+          <aside class="notes">Replace assets/latency-chart.svg with your own chart or screenshot.</aside>
+        </section>
+
+        <!-- Layout: quote -->
+        <section class="quote">
+          <blockquote>There are only two hard things in computer science: cache invalidation and naming things.</blockquote>
+          <cite>Phil Karlton</cite>
+          <aside class="notes">We chose expiry by time because invalidation is the hard part.</aside>
+        </section>
+
+        <!-- Layout: two columns, text -->
+        <section>
+          <p class="eyebrow">Lessons</p>
+          <h2>What we would do again, and what we would not</h2>
+          <div class="columns">
+            <div class="stack-text">
+              <h3>Keep</h3>
+              <ul>
+                <li>One expiry time for everything</li>
+                <li>A hit-rate graph from day one</li>
+                <li>A switch to turn the cache off</li>
+              </ul>
+            </div>
+            <div class="stack-text">
+              <h3>Change</h3>
+              <ul>
+                <li>Limit the cache size before launch</li>
+                <li>Collapse concurrent misses for one key</li>
+                <li>Agree on staleness with the product owner first</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">End on what the audience can reuse.</aside>
+        </section>
+
+        <!-- Layout: closing -->
+        <section class="closing">
+          <p class="eyebrow">Questions</p>
+          <h2>Thank you</h2>
+          <ul class="links">
+            <li>Slides: <a href="https://example.com/slides">example.com/slides</a></li>
+            <li>Code: <a href="https://example.com/read-through">example.com/read-through</a></li>
+          </ul>
+          <aside class="notes">Leave this slide up during questions.</aside>
+        </section>
+
+      </div>
+    </div>
+
+    <script src="../../vendor/reveal.js/dist/reveal.js"></script>
+    <script src="../../vendor/highlight.js/highlight.min.js"></script>
+    <script src="../../vendor/reveal.js/plugin/notes/notes.js"></script>
+    <script src="../../vendor/mermaid/mermaid.min.js"></script>
+    <script src="../../engine/deck.js"></script>
+  </body>
+</html>

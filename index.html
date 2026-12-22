@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Slide templates</title>
+    <meta name="description" content="Three Reveal.js slide templates that open straight from disk: a technical talk, a project update and a teaching session.">
+    <link rel="stylesheet" href="vendor/reveal.js/dist/reset.css">
+    <link rel="stylesheet" href="engine/deck.css">
+    <script src="engine/theme.js"></script>
+  </head>
+  <!-- The thumbnails are screenshots of the real slides. `bun run thumbnails` reads the file names below and redraws exactly those. -->
+  <body class="min-h-screen bg-paper font-body text-[17px] leading-[1.55] text-ink">
+    <main class="mx-auto box-border flex max-w-[1240px] flex-col gap-12 px-6 py-12 sm:px-10 sm:py-16">
+      <header class="flex flex-col gap-5">
+        <div class="flex items-center justify-between gap-4">
+          <p class="font-mono text-[13px] font-semibold tracking-[0.14em] text-accent uppercase">Reveal.js, no build step, no network</p>
+          <button id="theme-toggle" type="button" class="cursor-pointer rounded-full border border-line bg-paper px-4 py-2 font-mono text-[13px] leading-none font-semibold tracking-[0.1em] text-muted uppercase hover:text-ink focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent focus-visible:outline-solid">Dark</button>
+        </div>
+        <h1 class="max-w-[18ch] font-heading text-[clamp(40px,6vw,68px)] leading-[1.02] font-extrabold tracking-[-0.035em] text-balance">Slide templates</h1>
+        <p class="max-w-[60ch] text-[20px] leading-[1.5] text-muted">Three complete decks to start from. Each one is a single HTML file that opens straight from disk, in light and dark, and prints to PDF. Pick one, copy it, replace the words.</p>
+        <p class="self-start rounded-deck border border-line bg-surface px-4 py-3 font-mono text-[15px] break-words">bun run new &lt;template&gt; decks/my-talk</p>
+      </header>
+
+      <div class="grid gap-x-8 gap-y-14 lg:grid-cols-3">
+
+        <article class="flex min-w-0 flex-col gap-4">
+          <a href="templates/technical-talk/index.html" class="block overflow-hidden rounded-deck border border-line focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent focus-visible:outline-solid">
+            <img class="block h-auto w-full dark:hidden" src="assets/thumbnails/technical-talk-01-light.png" width="640" height="360" alt="Technical talk, title slide: Caching without regrets, monospace heading on a pale green-grey background.">
+            <img class="hidden h-auto w-full dark:block" loading="lazy" src="assets/thumbnails/technical-talk-01-dark.png" width="640" height="360" alt="Technical talk, title slide in the dark theme.">
+          </a>
+          <div class="grid grid-cols-3 gap-2">
+            <img class="block h-auto w-full rounded-[6px] border border-line dark:hidden" src="assets/thumbnails/technical-talk-05-light.png" width="640" height="360" alt="Diagram slide with a request flow chart.">
+            <img class="block h-auto w-full rounded-[6px] border border-line dark:hidden" src="assets/thumbnails/technical-talk-06-light.png" width="640" height="360" alt="Code slide with highlighted TypeScript.">
+            <img class="block h-auto w-full rounded-[6px] border border-line dark:hidden" src="assets/thumbnails/technical-talk-07-light.png" width="640" height="360" alt="Before and after slide with two cards.">
+            <img class="hidden h-auto w-full rounded-[6px] border border-line dark:block" loading="lazy" src="assets/thumbnails/technical-talk-05-dark.png" width="640" height="360" alt="Diagram slide in the dark theme.">
+            <img class="hidden h-auto w-full rounded-[6px] border border-line dark:block" loading="lazy" src="assets/thumbnails/technical-talk-06-dark.png" width="640" height="360" alt="Code slide in the dark theme.">
+            <img class="hidden h-auto w-full rounded-[6px] border border-line dark:block" loading="lazy" src="assets/thumbnails/technical-talk-07-dark.png" width="640" height="360" alt="Before and after slide in the dark theme.">
+          </div>
+          <h2 class="mt-2 font-heading text-[26px] leading-[1.15] font-extrabold tracking-[-0.02em]">Technical talk</h2>
+          <p class="text-muted">For explaining how something works to engineers: code with highlighting, a diagram written as text, a before and after comparison, a chart. 11 slides.</p>
+          <p class="rounded-[8px] border border-line bg-surface px-3 py-2 font-mono text-[14px] break-words">bun run new technical-talk decks/my-talk</p>
+          <a href="templates/technical-talk/index.html" class="self-start font-semibold text-accent underline decoration-2 underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent focus-visible:outline-solid">Open the technical talk</a>
+        </article>
+
+        <article class="flex min-w-0 flex-col gap-4">
+          <a href="templates/project-update/index.html" class="block overflow-hidden rounded-deck border border-line focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent focus-visible:outline-solid">
+            <img class="block h-auto w-full dark:hidden" src="assets/thumbnails/project-update-01-light.png" width="640" height="360" alt="Project update, title slide: Lighthouse, third quarter, heavy sans-serif heading on white.">
+            <img class="hidden h-auto w-full dark:block" loading="lazy" src="assets/thumbnails/project-update-01-dark.png" width="640" height="360" alt="Project update, title slide in the dark theme.">
+          </a>
+          <div class="grid grid-cols-3 gap-2">
+            <img class="block h-auto w-full rounded-[6px] border border-line dark:hidden" src="assets/thumbnails/project-update-03-light.png" width="640" height="360" alt="Numbers slide with four large figures.">
+            <img class="block h-auto w-full rounded-[6px] border border-line dark:hidden" src="assets/thumbnails/project-update-05-light.png" width="640" height="360" alt="Timeline slide with five milestones.">
+            <img class="block h-auto w-full rounded-[6px] border border-line dark:hidden" src="assets/thumbnails/project-update-07-light.png" width="640" height="360" alt="Decisions slide with a table.">
+            <img class="hidden h-auto w-full rounded-[6px] border border-line dark:block" loading="lazy" src="assets/thumbnails/project-update-03-dark.png" width="640" height="360" alt="Numbers slide in the dark theme.">
+            <img class="hidden h-auto w-full rounded-[6px] border border-line dark:block" loading="lazy" src="assets/thumbnails/project-update-05-dark.png" width="640" height="360" alt="Timeline slide in the dark theme.">
+            <img class="hidden h-auto w-full rounded-[6px] border border-line dark:block" loading="lazy" src="assets/thumbnails/project-update-07-dark.png" width="640" height="360" alt="Decisions slide in the dark theme.">
+          </div>
+          <h2 class="mt-2 font-heading text-[26px] leading-[1.15] font-extrabold tracking-[-0.02em]">Project update</h2>
+          <p class="text-muted">For reporting to people who decide: the conclusion first, big numbers with a comparison, a bar chart, a timeline, a decisions table, risks. 11 slides.</p>
+          <p class="rounded-[8px] border border-line bg-surface px-3 py-2 font-mono text-[14px] break-words">bun run new project-update decks/q3</p>
+          <a href="templates/project-update/index.html" class="self-start font-semibold text-accent underline decoration-2 underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent focus-visible:outline-solid">Open the project update</a>
+        </article>
+
+        <article class="flex min-w-0 flex-col gap-4">
+          <a href="templates/teaching-session/index.html" class="block overflow-hidden rounded-deck border border-line focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent focus-visible:outline-solid">
+            <img class="block h-auto w-full dark:hidden" src="assets/thumbnails/teaching-session-01-light.png" width="640" height="360" alt="Teaching session, title slide: Binary search, serif heading on warm paper.">
+            <img class="hidden h-auto w-full dark:block" loading="lazy" src="assets/thumbnails/teaching-session-01-dark.png" width="640" height="360" alt="Teaching session, title slide in the dark theme.">
+          </a>
+          <div class="grid grid-cols-3 gap-2">
+            <img class="block h-auto w-full rounded-[6px] border border-line dark:hidden" src="assets/thumbnails/teaching-session-04-light.png" width="640" height="360" alt="Concept slide with numbered steps beside a worked example.">
+            <img class="block h-auto w-full rounded-[6px] border border-line dark:hidden" src="assets/thumbnails/teaching-session-08-light.png" width="640" height="360" alt="Exercise slide with instructions and a check-yourself note.">
+            <img class="block h-auto w-full rounded-[6px] border border-line dark:hidden" src="assets/thumbnails/teaching-session-11-light.png" width="640" height="360" alt="Recap slide with three cards.">
+            <img class="hidden h-auto w-full rounded-[6px] border border-line dark:block" loading="lazy" src="assets/thumbnails/teaching-session-04-dark.png" width="640" height="360" alt="Concept slide in the dark theme.">
+            <img class="hidden h-auto w-full rounded-[6px] border border-line dark:block" loading="lazy" src="assets/thumbnails/teaching-session-08-dark.png" width="640" height="360" alt="Exercise slide in the dark theme.">
+            <img class="hidden h-auto w-full rounded-[6px] border border-line dark:block" loading="lazy" src="assets/thumbnails/teaching-session-11-dark.png" width="640" height="360" alt="Recap slide in the dark theme.">
+          </div>
+          <h2 class="mt-2 font-heading text-[26px] leading-[1.15] font-extrabold tracking-[-0.02em]">Teaching session</h2>
+          <p class="text-muted">For a class or workshop: goals, one concept with a worked example, code, a timed exercise, common mistakes, a recap. 12 slides.</p>
+          <p class="rounded-[8px] border border-line bg-surface px-3 py-2 font-mono text-[14px] break-words">bun run new teaching-session decks/lesson</p>
+          <a href="templates/teaching-session/index.html" class="self-start font-semibold text-accent underline decoration-2 underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent focus-visible:outline-solid">Open the teaching session</a>
+        </article>
+
+      </div>
+
+      <footer class="flex flex-col gap-2 border-t border-line pt-6 text-[15px] text-muted">
+        <p>In a deck: arrow keys or space to move, <kbd class="font-mono text-ink">T</kbd> for light or dark, <kbd class="font-mono text-ink">S</kbd> for speaker notes, <kbd class="font-mono text-ink">F</kbd> for full screen, <kbd class="font-mono text-ink">Esc</kbd> for an overview.</p>
+        <p>MIT license. Built on reveal.js, highlight.js and mermaid, whose licenses are in the vendor folder.</p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var button = document.getElementById('theme-toggle');
+        function label() {
+          var next = DeckTheme.current() === 'dark' ? 'light' : 'dark';
+          button.textContent = next;
+          button.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+        }
+        button.addEventListener('click', DeckTheme.toggle);
+        document.addEventListener('deck:themechange', label);
+        label();
+      })();
+    </script>
+  </body>
+</html>

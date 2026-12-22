@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1136 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="16">
+  <rect width="1136" height="400" fill="#f7f9f8"/>
+  <g stroke="#d5ddd9" stroke-width="1">
+    <line x1="90" y1="60" x2="1090" y2="60"/>
+    <line x1="90" y1="130" x2="1090" y2="130"/>
+    <line x1="90" y1="200" x2="1090" y2="200"/>
+    <line x1="90" y1="270" x2="1090" y2="270"/>
+  </g>
+  <line x1="90" y1="340" x2="1090" y2="340" stroke="#39453f" stroke-width="2"/>
+  <g fill="#39453f" text-anchor="end">
+    <text x="76" y="65">2.0 s</text>
+    <text x="76" y="135">1.5 s</text>
+    <text x="76" y="205">1.0 s</text>
+    <text x="76" y="275">0.5 s</text>
+    <text x="76" y="345">0</text>
+  </g>
+  <g fill="#39453f" text-anchor="middle">
+    <text x="120" y="368">1</text>
+    <text x="268" y="368">3</text>
+    <text x="416" y="368">5</text>
+    <text x="564" y="368">7</text>
+    <text x="712" y="368">9</text>
+    <text x="860" y="368">11</text>
+    <text x="1060" y="368">14</text>
+    <text x="590" y="392">Day</text>
+  </g>
+  <rect x="601" y="60" width="489" height="280" fill="#0b6b52" opacity="0.08"/>
+  <line x1="601" y1="48" x2="601" y2="340" stroke="#0b6b52" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="613" y="52" fill="#0b6b52" font-weight="600">Cache enabled</text>
+  <polyline fill="none" stroke="#b3261e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"
+    points="120,94 194,80 268,101 342,87 416,73 490,96 564,84"/>
+  <polyline fill="none" stroke="#0b6b52" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"
+    points="564,84 638,290 712,298 786,294 860,300 934,296 1008,299 1060,297"/>
+  <g fill="#b3261e">
+    <circle cx="120" cy="94" r="6"/><circle cx="194" cy="80" r="6"/><circle cx="268" cy="101" r="6"/><circle cx="342" cy="87" r="6"/><circle cx="416" cy="73" r="6"/><circle cx="490" cy="96" r="6"/><circle cx="564" cy="84" r="6"/>
+  </g>
+  <g fill="#0b6b52">
+    <circle cx="638" cy="290" r="6"/><circle cx="712" cy="298" r="6"/><circle cx="786" cy="294" r="6"/><circle cx="860" cy="300" r="6"/><circle cx="934" cy="296" r="6"/><circle cx="1008" cy="299" r="6"/><circle cx="1060" cy="297" r="6"/>
+  </g>
+  <text x="330" y="124" fill="#b3261e" font-weight="600" text-anchor="middle">about 1.8 s</text>
+  <text x="860" y="276" fill="#0b6b52" font-weight="600" text-anchor="middle">about 0.3 s</text>
+</svg>

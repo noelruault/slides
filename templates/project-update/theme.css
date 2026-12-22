@@ -1,0 +1,40 @@
+/* Theme "Ledger": heavy sans headings, soft corners, one confident blue. Change these values to restyle the whole deck. */
+:root {
+  --deck-paper: #ffffff;
+  --deck-surface: #f1f3fa;
+  --deck-ink: #0e1326;
+  --deck-muted: #4b556f;
+  --deck-line: #d6dbea;
+  --deck-accent: #2a3fd0;
+  --deck-accent-ink: #ffffff;
+  --deck-accent-soft: #e4e8fd;
+  --deck-good: #156a3d;
+  --deck-bad: #b3261e;
+  --deck-code-paper: #111528;
+  --deck-code-ink: #e8ebf7;
+  --deck-code-keyword: #a9b6ff;
+  --deck-code-string: #f5cd7a;
+  --deck-code-comment: #98a1bd;
+  --deck-code-number: #8fe0c2;
+  --deck-font-heading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --deck-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --deck-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --deck-heading-weight: 800;
+  --deck-heading-tracking: -0.022em;
+  --deck-heading-scale: 1;
+  --deck-radius: 14px;
+}
+
+:root[data-theme="dark"] {
+  --deck-paper: #0d1020;
+  --deck-surface: #171b30;
+  --deck-ink: #eef0fa;
+  --deck-muted: #a3abc7;
+  --deck-line: #2c3252;
+  --deck-accent: #9aa8ff;
+  --deck-accent-ink: #0b0f2a;
+  --deck-accent-soft: #1e2550;
+  --deck-good: #6fdb9f;
+  --deck-bad: #ff8f85;
+  --deck-code-paper: #070914;
+}

@@ -1,0 +1,19 @@
+{
+  "name": "slide-templates",
+  "description": "Reusable Reveal.js slide templates that open straight from disk.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "new": "bun scripts/new.ts",
+    "css": "tailwindcss -i engine/deck.input.css -o engine/deck.css --minify",
+    "css:watch": "tailwindcss -i engine/deck.input.css -o engine/deck.css --watch",
+    "thumbnails": "bun scripts/thumbnails.ts",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "playwright": "1.65.2",
+    "tailwindcss": "4.3.5"
+  }
+}

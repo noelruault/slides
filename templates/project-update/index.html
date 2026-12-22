@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lighthouse: quarterly update</title>
+    <link rel="stylesheet" href="../../vendor/reveal.js/dist/reset.css">
+    <link rel="stylesheet" href="../../vendor/reveal.js/dist/reveal.css">
+    <link rel="stylesheet" href="../../engine/deck.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="../../engine/theme.js"></script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+
+        <!-- Layout: title -->
+        <section class="title">
+          <p class="eyebrow">Project update</p>
+          <h1>Lighthouse, third quarter</h1>
+          <p class="lead">Moving invoicing to the new billing platform.</p>
+          <p class="byline"><strong>Your Name</strong><span>Steering group</span><span>9 October 2026</span></p>
+          <aside class="notes">Say the project name, the period covered and how long the update takes.</aside>
+        </section>
+
+        <!-- Layout: statement -->
+        <section class="statement">
+          <p class="eyebrow">Summary</p>
+          <h2>On track for a November cutover. <em>One decision</em> is needed today.</h2>
+          <aside class="notes">Lead with the conclusion. Everything after this slide supports it.</aside>
+        </section>
+
+        <!-- Layout: numbers -->
+        <section>
+          <p class="eyebrow">Where we are</p>
+          <h2>Two thirds of accounts now bill from the new platform</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="value">68%</span>
+              <span class="label">accounts migrated</span>
+              <span class="note">Up 21 points since July</span>
+            </div>
+            <div class="stat">
+              <span class="value">0</span>
+              <span class="label">billing incidents</span>
+              <span class="note">Across 3 invoice runs</span>
+            </div>
+            <div class="stat">
+              <span class="value">84%</span>
+              <span class="label">of budget spent</span>
+              <span class="note">Plan for this date: 86%</span>
+            </div>
+            <div class="stat">
+              <span class="value">5</span>
+              <span class="label">weeks to cutover</span>
+              <span class="note">Planned for 16 November</span>
+            </div>
+          </div>
+          <aside class="notes">Each number has a comparison under it, so nobody has to ask whether it is good.</aside>
+        </section>
+
+        <!-- Layout: chart -->
+        <section>
+          <p class="eyebrow">Progress by region</p>
+          <h2>West is behind, and we know why</h2>
+          <ul class="bars">
+            <li style="--value: 82"><span class="name">North</span><span class="track"><span class="bar"></span></span><span class="value">82%</span></li>
+            <li style="--value: 74"><span class="name">South</span><span class="track"><span class="bar"></span></span><span class="value">74%</span></li>
+            <li style="--value: 69"><span class="name">East</span><span class="track"><span class="bar"></span></span><span class="value">69%</span></li>
+            <li style="--value: 47"><span class="name">West</span><span class="track"><span class="bar"></span></span><span class="value">47%</span></li>
+          </ul>
+          <p class="small muted">Share of accounts migrated. West waits on the tax rules decision on the next slides.</p>
+          <aside class="notes">The headline says what the chart means. Do not make the room work it out.</aside>
+        </section>
+
+        <!-- Layout: timeline -->
+        <section>
+          <p class="eyebrow">Timeline</p>
+          <h2>Three of five milestones are done</h2>
+          <ol class="timeline">
+            <li class="done"><span class="when">June</span><span class="what">Discovery</span><span class="detail">Rules mapped, gaps listed</span></li>
+            <li class="done"><span class="when">August</span><span class="what">Pilot</span><span class="detail">40 accounts, 2 invoice runs</span></li>
+            <li class="done"><span class="when">September</span><span class="what">Bulk migration</span><span class="detail">North, South and East</span></li>
+            <li class="now"><span class="when">Now</span><span class="what">West region</span><span class="detail">Blocked on tax rules</span></li>
+            <li><span class="when">16 November</span><span class="what">Cutover</span><span class="detail">Old system read-only</span></li>
+          </ol>
+          <aside class="notes">Mark the current step with class "now" and finished steps with class "done".</aside>
+        </section>
+
+        <!-- Layout: section -->
+        <section class="section">
+          <p class="eyebrow">Decision needed</p>
+          <h2>How do we handle the West tax rules?</h2>
+          <aside class="notes">Tell the room that the next slide asks them for something.</aside>
+        </section>
+
+        <!-- Layout: decisions table -->
+        <section>
+          <p class="eyebrow">Decisions</p>
+          <h2>One to make today, two already made</h2>
+          <table>
+            <thead>
+              <tr><th>Decision</th><th>Recommendation</th><th>Owner</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>West tax rules</strong><br><span class="muted">Build them, or keep West on the old system for a year</span></td>
+                <td>Build them: 3 weeks, inside budget</td>
+                <td>Steering group</td>
+                <td><span class="tag bad">Today</span></td>
+              </tr>
+              <tr>
+                <td><strong>Invoice numbering</strong></td>
+                <td>Keep the existing sequence</td>
+                <td>Finance lead</td>
+                <td><span class="tag good">Decided</span></td>
+              </tr>
+              <tr>
+                <td><strong>Old system archive</strong></td>
+                <td>Read-only for seven years</td>
+                <td>Compliance</td>
+                <td><span class="tag good">Decided</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <aside class="notes">Put the open decision first and say who decides.</aside>
+        </section>
+
+        <!-- Layout: two columns -->
+        <section>
+          <p class="eyebrow">Risks</p>
+          <h2>What could still move the date</h2>
+          <div class="columns">
+            <div class="card">
+              <span class="tag bad">Risk</span>
+              <h3>Cutover lands in the year-end close</h3>
+              <p>A slip of more than two weeks pushes the cutover into the busiest month for finance.</p>
+            </div>
+            <div class="card">
+              <span class="tag good">Mitigation</span>
+              <h3>A fixed fallback date</h3>
+              <p>If West is not ready by 2 November, the cutover moves to 18 January. No dates in between.</p>
+            </div>
+          </div>
+          <aside class="notes">One risk, one mitigation. More than two pairs belongs in the appendix.</aside>
+        </section>
+
+        <!-- Layout: image -->
+        <section>
+          <p class="eyebrow">What shipped</p>
+          <h2>The new invoice view, live for pilot accounts</h2>
+          <div class="columns wide-left middle">
+            <figure>
+              <img src="assets/invoice-view.svg" alt="Wireframe of an invoice screen: a list of invoices on the left with one selected, and the invoice lines and a total on the right.">
+              <figcaption>Placeholder wireframe. Replace it with a real screenshot.</figcaption>
+            </figure>
+            <ul>
+              <li>Every invoice in two clicks</li>
+              <li>Line items match the contract</li>
+              <li>Download as PDF</li>
+            </ul>
+          </div>
+          <aside class="notes">Show the thing. A screenshot earns more trust than a status color.</aside>
+        </section>
+
+        <!-- Layout: quote -->
+        <section class="quote">
+          <blockquote>I found last month's invoice in two clicks. That used to be a support ticket.</blockquote>
+          <cite>Finance manager at a pilot account (sample quote)</cite>
+          <aside class="notes">One sentence from a real user is worth a slide of satisfaction scores.</aside>
+        </section>
+
+        <!-- Layout: closing -->
+        <section class="closing">
+          <p class="eyebrow">Next update: 13 November</p>
+          <h2>Thank you</h2>
+          <ul class="links">
+            <li>Status page: <a href="https://example.com/lighthouse">example.com/lighthouse</a></li>
+            <li>Questions: <a href="mailto:team@example.com">team@example.com</a></li>
+          </ul>
+          <aside class="notes">Repeat the decision you need before people leave.</aside>
+        </section>
+
+      </div>
+    </div>
+
+    <script src="../../vendor/reveal.js/dist/reveal.js"></script>
+    <script src="../../vendor/reveal.js/plugin/notes/notes.js"></script>
+    <script src="../../engine/deck.js"></script>
+  </body>
+</html>

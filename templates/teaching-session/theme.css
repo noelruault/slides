@@ -1,0 +1,40 @@
+/* Theme "Chalk": serif headings, round corners, warm paper and terracotta. Change these values to restyle the whole deck. */
+:root {
+  --deck-paper: #fbf5ea;
+  --deck-surface: #fffdf8;
+  --deck-ink: #2a1f17;
+  --deck-muted: #6a584b;
+  --deck-line: #e3d5c1;
+  --deck-accent: #a83a14;
+  --deck-accent-ink: #fffaf2;
+  --deck-accent-soft: #f6dfd0;
+  --deck-good: #2f6b3a;
+  --deck-bad: #a3231c;
+  --deck-code-paper: #2a1f17;
+  --deck-code-ink: #f7ecdd;
+  --deck-code-keyword: #f2a779;
+  --deck-code-string: #c9dd8c;
+  --deck-code-comment: #b7a594;
+  --deck-code-number: #8ecbe0;
+  --deck-font-heading: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --deck-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --deck-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --deck-heading-weight: 600;
+  --deck-heading-tracking: -0.015em;
+  --deck-heading-scale: 1;
+  --deck-radius: 20px;
+}
+
+:root[data-theme="dark"] {
+  --deck-paper: #1b1511;
+  --deck-surface: #261d17;
+  --deck-ink: #f5eadb;
+  --deck-muted: #c2ae9b;
+  --deck-line: #3d2f25;
+  --deck-accent: #f2a070;
+  --deck-accent-ink: #2a1206;
+  --deck-accent-soft: #40271a;
+  --deck-good: #9fd08a;
+  --deck-bad: #ff9a8c;
+  --deck-code-paper: #120d0a;
+}

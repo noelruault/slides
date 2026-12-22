@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Binary search</title>
+    <link rel="stylesheet" href="../../vendor/reveal.js/dist/reset.css">
+    <link rel="stylesheet" href="../../vendor/reveal.js/dist/reveal.css">
+    <link rel="stylesheet" href="../../engine/deck.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="../../engine/theme.js"></script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+
+        <!-- Layout: title -->
+        <section class="title">
+          <p class="eyebrow">Teaching session</p>
+          <h1>Binary search</h1>
+          <p class="lead">Finding things fast by throwing half of them away.</p>
+          <p class="byline"><strong>Your Name</strong><span>Algorithms for everyone, session 4</span><span>45 minutes</span></p>
+          <aside class="notes">Welcome people, say how long the session is and that there is an exercise in the middle.</aside>
+        </section>
+
+        <!-- Layout: goals -->
+        <section>
+          <p class="eyebrow">Goals</p>
+          <h2>By the end of this session you can</h2>
+          <ol class="steps">
+            <li><span>Explain why binary search needs a sorted list</span></li>
+            <li><span>Trace a search by hand, step by step</span></li>
+            <li><span>Say how many looks a list of any size needs</span></li>
+          </ol>
+          <aside class="notes">Goals are things a learner can do, not topics you will cover.</aside>
+        </section>
+
+        <!-- Layout: statement -->
+        <section class="statement">
+          <p class="eyebrow">The concept</p>
+          <h2>If the list is sorted, every look can rule out <em>half of what is left</em>.</h2>
+          <aside class="notes">Say it, then ask someone to repeat it in their own words.</aside>
+        </section>
+
+        <!-- Layout: image with text -->
+        <section>
+          <p class="eyebrow">Worked example</p>
+          <h2>Finding 37 among sixteen numbers</h2>
+          <div class="columns wide-right middle">
+            <ol class="steps">
+              <li><span>Look at the middle</span></li>
+              <li><span>Too small? Drop the left half</span></li>
+              <li><span>Too big? Drop the right half</span></li>
+              <li><span>Repeat until found</span></li>
+            </ol>
+            <figure>
+              <img src="assets/halving.svg" alt="Four rows of the same sixteen sorted numbers. In each row the middle of the remaining range is highlighted and the ruled-out half is greyed: 31, then 53, then 42, then 37, which is the target.">
+              <figcaption>Four looks instead of nine.</figcaption>
+            </figure>
+          </div>
+          <aside class="notes">Walk the picture row by row. Ask what the next middle is before you reveal it.</aside>
+        </section>
+
+        <!-- Layout: code -->
+        <section>
+          <p class="eyebrow">In code</p>
+          <h2>The same four steps in Python</h2>
+          <pre><code class="language-python">
+def binary_search(items, target):
+    low, high = 0, len(items) - 1
+    while low &lt;= high:
+        middle = (low + high) // 2
+        if items[middle] == target:
+            return middle
+        if items[middle] &lt; target:
+            low = middle + 1       # drop the left half
+        else:
+            high = middle - 1      # drop the right half
+    return -1
+          </code></pre>
+          <aside class="notes">Match each line to a step from the previous slide.</aside>
+        </section>
+
+        <!-- Layout: numbers -->
+        <section>
+          <p class="eyebrow">Why it matters</p>
+          <h2>A thousand times more items, ten more looks</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="value">10</span>
+              <span class="label">looks for a thousand items</span>
+            </div>
+            <div class="stat">
+              <span class="value">20</span>
+              <span class="label">looks for a million items</span>
+            </div>
+            <div class="stat">
+              <span class="value">30</span>
+              <span class="label">looks for a billion items</span>
+            </div>
+          </div>
+          <p class="small muted">Each look halves the list, and you can only halve a billion about thirty times.</p>
+          <aside class="notes">Let the numbers land before explaining logarithms.</aside>
+        </section>
+
+        <!-- Layout: section -->
+        <section class="section">
+          <p class="eyebrow">Exercise</p>
+          <h2>Your turn</h2>
+          <p class="lead">Ten minutes, in pairs.</p>
+          <aside class="notes">Say the time limit and the group size before the instructions.</aside>
+        </section>
+
+        <!-- Layout: exercise -->
+        <section>
+          <p class="eyebrow">Exercise: guess the number</p>
+          <h2>Find a number from 1 to 100 in seven guesses</h2>
+          <div class="columns wide-left middle">
+            <ol class="steps">
+              <li><span>One person picks a number and writes it down</span></li>
+              <li><span>The other guesses and hears "higher" or "lower"</span></li>
+              <li><span>Count the guesses, then swap roles</span></li>
+            </ol>
+            <p class="callout"><strong>Check yourself.</strong> If you needed more than seven guesses, which guess did not cut the range in half?</p>
+          </div>
+          <aside class="notes">Walk around. The useful mistake is a first guess that is not 50.</aside>
+        </section>
+
+        <!-- Layout: two columns, before and after -->
+        <section>
+          <p class="eyebrow">Common mistakes</p>
+          <h2>Two bugs almost everyone writes once</h2>
+          <div class="columns">
+            <div class="card">
+              <span class="tag bad">Mistake</span>
+              <h3>Stopping one step early</h3>
+              <p><code>while low &lt; high</code> never looks at the last item left.</p>
+              <p class="small muted">Fix: <code>while low &lt;= high</code></p>
+            </div>
+            <div class="card">
+              <span class="tag bad">Mistake</span>
+              <h3>Keeping the middle</h3>
+              <p><code>low = middle</code> can loop forever on two items.</p>
+              <p class="small muted">Fix: <code>low = middle + 1</code></p>
+            </div>
+          </div>
+          <aside class="notes">Ask who hit one of these during the exercise.</aside>
+        </section>
+
+        <!-- Layout: quote -->
+        <section class="quote">
+          <blockquote>Although the basic idea of binary search is comparatively straightforward, the details can be surprisingly tricky.</blockquote>
+          <cite>Donald Knuth, The Art of Computer Programming</cite>
+          <aside class="notes">Reassure the room: getting the details wrong is normal.</aside>
+        </section>
+
+        <!-- Layout: recap -->
+        <section>
+          <p class="eyebrow">Recap</p>
+          <h2>Three things to remember</h2>
+          <div class="columns three">
+            <div class="card">
+              <h3>Sorted first</h3>
+              <p>Without order, a look tells you nothing about the rest.</p>
+            </div>
+            <div class="card">
+              <h3>Halve every time</h3>
+              <p>Always look at the middle of what is left.</p>
+            </div>
+            <div class="card">
+              <h3>It stays small</h3>
+              <p>A billion items need about thirty looks.</p>
+            </div>
+          </div>
+          <aside class="notes">Ask the room for the three points before showing them.</aside>
+        </section>
+
+        <!-- Layout: closing -->
+        <section class="closing">
+          <p class="eyebrow">Next session: sorting</p>
+          <h2>Thank you</h2>
+          <ul class="links">
+            <li>Practice: <a href="https://example.com/practice">example.com/practice</a></li>
+            <li>Before next time: sort a deck of cards and write down how you did it</li>
+          </ul>
+          <aside class="notes">Give the homework and say when the next session is.</aside>
+        </section>
+
+      </div>
+    </div>
+
+    <script src="../../vendor/reveal.js/dist/reveal.js"></script>
+    <script src="../../vendor/highlight.js/highlight.min.js"></script>
+    <script src="../../vendor/reveal.js/plugin/notes/notes.js"></script>
+    <script src="../../engine/deck.js"></script>
+  </body>
+</html>

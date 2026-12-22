@@ -1,0 +1,590 @@
+/* Source of engine/deck.css. Rebuild with `bun run css` after changing this file or using a new utility class in a deck. */
+
+/* No preflight: vendor/reveal.js/dist/reset.css already resets, and a second reset would fight Reveal's own layout rules. */
+@layer theme;
+@import "tailwindcss/theme.css" layer(theme);
+/* Unlayered on purpose: reveal.css is unlayered, and unlayered rules beat every @layer regardless of specificity. */
+@import "tailwindcss/utilities.css";
+
+@source "../templates";
+@source "../decks";
+@source "../index.html";
+
+/* Dark is chosen by the data-theme attribute that theme.js sets, not by the system setting alone, so the toggle works. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Every color, font and radius below resolves to a theme variable, so a theme file is the only thing a deck has to change. */
+@theme inline {
+  --color-paper: var(--deck-paper);
+  --color-surface: var(--deck-surface);
+  --color-ink: var(--deck-ink);
+  --color-muted: var(--deck-muted);
+  --color-line: var(--deck-line);
+  --color-accent: var(--deck-accent);
+  --color-accent-ink: var(--deck-accent-ink);
+  --color-accent-soft: var(--deck-accent-soft);
+  --color-good: var(--deck-good);
+  --color-bad: var(--deck-bad);
+  --color-code-paper: var(--deck-code-paper);
+  --color-code-ink: var(--deck-code-ink);
+  --font-heading: var(--deck-font-heading);
+  --font-body: var(--deck-font-body);
+  --font-mono: var(--deck-font-mono);
+  --radius-deck: var(--deck-radius);
+}
+
+/* Fallback theme, so a deck without a theme file is still readable. */
+:root {
+  --deck-paper: #ffffff;
+  --deck-surface: #f3f4f6;
+  --deck-ink: #111827;
+  --deck-muted: #4b5563;
+  --deck-line: #d1d5db;
+  --deck-accent: #1d4ed8;
+  --deck-accent-ink: #ffffff;
+  --deck-accent-soft: #dbeafe;
+  --deck-good: #166534;
+  --deck-bad: #b91c1c;
+  --deck-code-paper: #111827;
+  --deck-code-ink: #e5e7eb;
+  --deck-code-keyword: #93c5fd;
+  --deck-code-string: #fcd34d;
+  --deck-code-comment: #9ca3af;
+  --deck-code-number: #f9a8d4;
+  --deck-font-heading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --deck-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --deck-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --deck-heading-weight: 700;
+  --deck-heading-tracking: -0.02em;
+  --deck-heading-scale: 1;
+  --deck-radius: 12px;
+}
+
+:root[data-theme="dark"] {
+  --deck-paper: #0f1218;
+  --deck-surface: #1a1f29;
+  --deck-ink: #f1f3f7;
+  --deck-muted: #a7afbd;
+  --deck-line: #2e3542;
+  --deck-accent: #93b4ff;
+  --deck-accent-ink: #0b1430;
+  --deck-accent-soft: #1b2748;
+  --deck-good: #7ddb9c;
+  --deck-bad: #ff9a8f;
+  --deck-code-paper: #080a0e;
+}
+
+html {
+  @apply bg-paper;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+.reveal-viewport {
+  @apply bg-paper text-ink;
+}
+
+.reveal {
+  @apply font-body text-[28px] leading-[1.4] text-ink;
+}
+
+.reveal .slides {
+  @apply text-left;
+}
+
+/* The descendant selector (not `.slides > section`) also matches print view, where Reveal wraps every slide in a .pdf-page. */
+.reveal .slides section:not(.stack) {
+  @apply box-border h-full flex-col justify-center gap-8 px-[72px] pt-14 pb-[72px];
+}
+
+.reveal .slides section.stack {
+  @apply h-full p-0;
+}
+
+/* ---------- Text ---------- */
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  @apply font-heading text-ink;
+  font-weight: var(--deck-heading-weight);
+  letter-spacing: var(--deck-heading-tracking);
+  text-wrap: balance;
+}
+
+.reveal h1 {
+  @apply leading-[1.02];
+  font-size: calc(84px * var(--deck-heading-scale));
+}
+
+.reveal h2 {
+  @apply leading-[1.1];
+  font-size: calc(48px * var(--deck-heading-scale));
+}
+
+.reveal h3 {
+  @apply leading-[1.2];
+  font-size: calc(30px * var(--deck-heading-scale));
+}
+
+.reveal p {
+  text-wrap: pretty;
+}
+
+.reveal strong {
+  @apply font-bold;
+}
+
+.reveal em {
+  @apply italic;
+}
+
+.reveal .eyebrow {
+  @apply -mb-3 font-mono text-[18px] leading-none font-semibold tracking-[0.14em] text-accent uppercase;
+}
+
+.reveal .lead {
+  @apply max-w-[34ch] text-[34px] leading-[1.3] text-muted;
+}
+
+.reveal .muted {
+  @apply text-muted;
+}
+
+.reveal .small {
+  @apply text-[20px] leading-[1.4];
+}
+
+.reveal a {
+  @apply text-accent underline decoration-2 underline-offset-4;
+}
+
+.reveal ul:not([class]),
+.reveal ol:not([class]) {
+  @apply flex list-outside flex-col gap-3 pl-[1.1em];
+}
+
+.reveal ul:not([class]) {
+  @apply list-disc;
+}
+
+.reveal ol:not([class]) {
+  @apply list-decimal;
+}
+
+.reveal li::marker {
+  @apply font-semibold text-accent;
+}
+
+/* ---------- Focus ---------- */
+
+.reveal :focus-visible,
+.deck-theme-toggle:focus-visible {
+  @apply outline-[3px] outline-offset-[3px] outline-accent outline-solid;
+}
+
+/* ---------- Building blocks ---------- */
+
+.reveal .card {
+  @apply flex flex-col gap-3 rounded-deck border border-line bg-surface p-7;
+}
+
+.reveal .tag {
+  @apply mb-2 inline-block self-start rounded-full border border-current px-3 py-1 font-mono text-[16px] leading-none font-semibold tracking-[0.1em] text-muted uppercase;
+}
+
+.reveal .tag.good {
+  @apply text-good;
+}
+
+.reveal .tag.bad {
+  @apply text-bad;
+}
+
+.reveal .callout {
+  @apply rounded-deck border-l-[6px] border-accent bg-accent-soft px-7 py-5 text-ink;
+}
+
+.reveal .columns {
+  @apply grid grid-cols-2 items-stretch gap-10;
+}
+
+.reveal .columns > * {
+  @apply min-w-0;
+}
+
+.reveal .columns.wide-left {
+  @apply grid-cols-[3fr_2fr];
+}
+
+.reveal .columns.wide-right {
+  @apply grid-cols-[2fr_3fr];
+}
+
+.reveal .columns.three {
+  @apply grid-cols-3 gap-7;
+}
+
+.reveal .columns.middle {
+  @apply items-center;
+}
+
+.reveal .stack-text {
+  @apply flex flex-col gap-5;
+}
+
+/* ---------- Layout: title ---------- */
+
+.reveal .slides section.title {
+  @apply justify-end gap-6 pb-[88px];
+}
+
+.reveal section.title .eyebrow {
+  @apply mb-2;
+}
+
+.reveal section.title h1 {
+  @apply max-w-[16ch];
+}
+
+.reveal .byline {
+  @apply mt-6 flex flex-wrap gap-x-8 gap-y-1 border-t-2 border-ink pt-5 font-mono text-[20px] leading-[1.4] text-muted;
+}
+
+.reveal .byline strong {
+  @apply font-semibold text-ink;
+}
+
+/* ---------- Layout: section divider ---------- */
+
+.reveal .slides section.section {
+  @apply gap-4 bg-accent text-accent-ink;
+}
+
+.reveal section.section h2 {
+  @apply max-w-[18ch] text-accent-ink;
+  font-size: calc(76px * var(--deck-heading-scale));
+}
+
+.reveal section.section .eyebrow,
+.reveal section.section .lead {
+  @apply text-accent-ink;
+}
+
+.reveal section.section .eyebrow {
+  @apply mb-2;
+}
+
+/* ---------- Layout: statement ---------- */
+
+.reveal section.statement h2 {
+  @apply max-w-[22ch] leading-[1.12];
+  font-size: calc(66px * var(--deck-heading-scale));
+}
+
+.reveal section.statement h2 em {
+  @apply text-accent not-italic;
+}
+
+/* ---------- Layout: code ---------- */
+
+.reveal pre {
+  @apply m-0 box-border w-full rounded-deck border border-line bg-code-paper font-mono text-[21px] leading-[1.5] text-code-ink shadow-none;
+}
+
+.reveal pre code {
+  @apply block max-h-none px-8 py-6 font-mono;
+  tab-size: 2;
+}
+
+.reveal :not(pre) > code {
+  @apply rounded-[6px] border border-line bg-surface px-[0.3em] py-[0.08em] font-mono text-[0.86em];
+}
+
+.reveal .hljs-keyword,
+.reveal .hljs-built_in,
+.reveal .hljs-literal,
+.reveal .hljs-type,
+.reveal .hljs-selector-tag {
+  color: var(--deck-code-keyword);
+}
+
+.reveal .hljs-string,
+.reveal .hljs-regexp,
+.reveal .hljs-attr,
+.reveal .hljs-attribute,
+.reveal .hljs-symbol {
+  color: var(--deck-code-string);
+}
+
+.reveal .hljs-comment,
+.reveal .hljs-quote,
+.reveal .hljs-meta {
+  @apply italic;
+  color: var(--deck-code-comment);
+}
+
+.reveal .hljs-number,
+.reveal .hljs-title,
+.reveal .hljs-section,
+.reveal .hljs-variable,
+.reveal .hljs-params .hljs-keyword {
+  color: var(--deck-code-number);
+}
+
+/* ---------- Layout: image ---------- */
+
+.reveal figure {
+  @apply flex min-h-0 flex-col gap-3;
+}
+
+.reveal figure img {
+  @apply block h-auto max-h-[440px] w-full rounded-deck border border-line object-contain;
+}
+
+.reveal figcaption {
+  @apply text-[20px] leading-[1.4] text-muted;
+}
+
+/* ---------- Layout: numbers and chart ---------- */
+
+.reveal .stats {
+  @apply grid auto-cols-fr grid-flow-col gap-7;
+}
+
+.reveal .stat {
+  @apply flex flex-col gap-2 border-t-4 border-accent pt-5;
+}
+
+.reveal .stat .value {
+  @apply font-heading leading-none text-ink tabular-nums;
+  font-size: calc(78px * var(--deck-heading-scale));
+  font-weight: var(--deck-heading-weight);
+  letter-spacing: var(--deck-heading-tracking);
+}
+
+.reveal .stat .label {
+  @apply text-[24px] leading-[1.3] text-ink;
+}
+
+.reveal .stat .note {
+  @apply text-[20px] leading-[1.3] text-muted;
+}
+
+/* A bar is sized by `style="--value: 72"` (0 to 100); the printed number next to it carries the meaning for anyone who cannot see the bar. */
+.reveal .bars {
+  @apply flex list-none flex-col gap-5 p-0;
+}
+
+.reveal .bars li {
+  @apply grid grid-cols-[7em_1fr_3.5em] items-center gap-5 text-[24px] leading-none;
+}
+
+.reveal .bars .track {
+  @apply h-9 overflow-hidden rounded-[calc(var(--deck-radius)/2)] bg-surface;
+  box-shadow: inset 0 0 0 1px var(--deck-line);
+}
+
+.reveal .bars .bar {
+  @apply block h-full bg-accent;
+  width: calc(var(--value) * 1%);
+  /* Without this, browsers drop background colors when printing and every bar disappears from the PDF. */
+  print-color-adjust: exact;
+}
+
+.reveal .bars .value {
+  @apply text-right font-mono font-semibold tabular-nums;
+}
+
+/* ---------- Layout: timeline ---------- */
+
+.reveal .timeline {
+  @apply mt-4 grid list-none auto-cols-fr grid-flow-col p-0;
+}
+
+.reveal .timeline li {
+  @apply relative flex flex-col gap-2 border-t-4 border-line pt-7 pr-6;
+}
+
+.reveal .timeline li::before {
+  @apply absolute -top-[14px] left-0 box-border size-6 rounded-full border-4 border-line bg-paper content-[''];
+}
+
+.reveal .timeline li.done {
+  @apply border-accent;
+}
+
+.reveal .timeline li.done::before {
+  @apply border-accent bg-accent;
+}
+
+.reveal .timeline li.now::before {
+  @apply border-accent bg-paper;
+  box-shadow: 0 0 0 6px var(--deck-accent-soft);
+}
+
+.reveal .timeline .when {
+  @apply font-mono text-[18px] leading-none font-semibold tracking-[0.1em] text-muted uppercase;
+}
+
+.reveal .timeline .what {
+  @apply text-[24px] leading-[1.25] font-semibold text-ink;
+}
+
+.reveal .timeline .detail {
+  @apply text-[20px] leading-[1.35] text-muted;
+}
+
+/* ---------- Layout: table ---------- */
+
+.reveal table {
+  @apply w-full border-collapse text-[22px] leading-[1.35];
+}
+
+.reveal th {
+  @apply border-b-2 border-ink px-4 py-3 text-left font-mono text-[16px] font-semibold tracking-[0.1em] text-muted uppercase;
+}
+
+.reveal td {
+  @apply border-b border-line px-4 py-4 align-top;
+}
+
+.reveal th:first-child,
+.reveal td:first-child {
+  @apply pl-0;
+}
+
+/* ---------- Layout: steps ---------- */
+
+.reveal .steps {
+  @apply flex list-none flex-col gap-5 p-0;
+  counter-reset: step;
+}
+
+.reveal .steps li {
+  @apply grid grid-cols-[52px_1fr] items-start gap-5;
+  counter-increment: step;
+}
+
+.reveal .steps li::before {
+  @apply flex size-[52px] items-center justify-center rounded-full bg-accent font-mono text-[24px] leading-none font-semibold text-accent-ink;
+  content: counter(step);
+  print-color-adjust: exact;
+}
+
+.reveal .steps li > * {
+  @apply self-center;
+}
+
+/* ---------- Layout: quote ---------- */
+
+.reveal section.quote blockquote {
+  @apply m-0 max-w-[26ch] border-l-[6px] border-accent pl-9 font-heading leading-[1.2] text-ink;
+  font-size: calc(50px * var(--deck-heading-scale));
+  font-weight: var(--deck-heading-weight);
+  letter-spacing: var(--deck-heading-tracking);
+  text-wrap: balance;
+}
+
+.reveal section.quote cite {
+  @apply block pl-[42px] text-[24px] text-muted not-italic;
+}
+
+/* ---------- Layout: closing ---------- */
+
+.reveal section.closing h2 {
+  font-size: calc(84px * var(--deck-heading-scale));
+}
+
+.reveal .links {
+  @apply mt-4 flex list-none flex-col gap-2 border-t-2 border-ink p-0 pt-5 font-mono text-[22px];
+}
+
+/* ---------- Diagram ---------- */
+
+/* Hidden until mermaid has drawn it, so the graph source never flashes on the slide. */
+.reveal pre.mermaid {
+  @apply flex min-h-[260px] items-center justify-center border-0 bg-transparent p-0 text-transparent;
+}
+
+.reveal pre.mermaid svg {
+  @apply h-auto max-h-[400px] w-full;
+  /* Mermaid writes an inline max-width equal to the natural size, which would keep the graph small on a wide slide. */
+  max-width: none !important;
+}
+
+/* ---------- Chrome ---------- */
+
+.reveal .slide-number {
+  @apply right-auto bottom-6 left-[72px] bg-transparent p-0 font-mono text-[16px] text-muted;
+}
+
+.reveal .slide-number a {
+  @apply text-inherit no-underline;
+}
+
+.reveal .progress {
+  @apply h-1 bg-transparent text-accent;
+}
+
+.reveal .controls {
+  @apply text-[7px] text-muted;
+}
+
+/* The section layout paints the whole slide in the accent color, where muted chrome would vanish. */
+.reveal:has(section.section.present) .slide-number,
+.reveal:has(section.section.present) .controls {
+  @apply text-accent-ink;
+}
+
+.deck-theme-toggle {
+  @apply absolute top-5 right-5 z-30 cursor-pointer rounded-full border border-line bg-paper px-4 py-2 font-mono text-[13px] leading-none font-semibold tracking-[0.1em] text-muted uppercase hover:text-ink;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal *,
+  .reveal *::before,
+  .reveal *::after,
+  .deck-theme-toggle {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Print (open the deck with ?print-pdf, then print) ---------- */
+
+/* Reveal's print rules reset every slide to `display: block; padding: 0` with !important; these restore the layout box. */
+html.reveal-print .reveal .slides section:not(.stack) {
+  display: flex !important;
+  padding: 56px 72px 72px !important;
+  print-color-adjust: exact;
+}
+
+html.reveal-print .reveal .slides section.title {
+  padding-bottom: 88px !important;
+}
+
+/* Reveal prints its own page number in white, which is invisible on a light slide. */
+html.reveal-print .reveal .slide-number-pdf {
+  @apply right-auto bottom-6 left-[72px] bg-transparent p-0 font-mono text-[16px] text-muted;
+}
+
+html.reveal-print .reveal section.section .slide-number-pdf {
+  @apply text-accent-ink;
+}
+
+html.reveal-print .deck-theme-toggle,
+html.reveal-print .reveal .controls,
+html.reveal-print .reveal .progress {
+  display: none !important;
+}
+
+@media print {
+  html,
+  .reveal-viewport {
+    print-color-adjust: exact;
+  }
+}
