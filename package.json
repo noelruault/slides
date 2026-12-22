@@ -1,5 +1,5 @@
 {
-  "name": "slide-templates",
+  "name": "slides",
   "description": "Reusable Reveal.js slide templates that open straight from disk.",
   "license": "MIT",
   "private": true,
